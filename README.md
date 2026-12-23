@@ -1,36 +1,33 @@
-# 🇮🇹 Milan vs. 🇫🇷 Paris: Air Quality Comparative Analysis
+# Milan and Paris · PM2.5 in 2024
 
-## 📌 Project Overview
-As a Master's student in **Stochastics and Data Science** at the **University of Turin**, I conducted this data analysis to compare air quality trends between **Milan** and **Paris**. 
+How did the distribution of daily fine particulate matter differ between Milan and Paris? I used Python and [OpenAQ](https://openaq.org/) to compare the level, spread and seasonality of PM2.5 readings from monitoring stations in the two cities.
 
-Living in Northern Italy, air quality is a major environmental and public health concern. The goal of this project was to apply **statistical modeling** and **time-series analysis** to historical **PM2.5** data to uncover the hidden patterns behind the smog.
+[Open the analysis notebook](milan_paris_air_quality_analysis.ipynb) · [OpenAQ daily measurements](https://docs.openaq.org/resources/measurements)
 
-## 📊 Key Findings & Data Insights
-The analysis of the datasets revealed several critical distinctions between the two cities:
+![Daily PM2.5 with rolling averages in Milan and Paris in 2024](Time%20Series%20Analysis.png)
 
-1. **Extreme Seasonality in Milan:** The **Time Series Analysis** clearly shows that Milan experiences significant spikes in PM2.5 levels during the **winter months (November to February)**. These levels are often double those of Paris during the same period, likely due to the geographical "Po Valley" effect which traps pollutants.
+## What the original run showed
 
-2. **Statistical Volatility:** The **Box Plot** analysis indicates that Milan not only has a higher median pollution level but also a much wider interquartile range (IQR) and more frequent extreme outliers. This suggests that "unhealthy" air days are more common and severe in Milan than in Paris.
+Milan had a higher median and a longer upper tail. The biggest spikes occurred in colder months. The original run retained **2,689 sensor-day observations** after excluding an out-of-area sensor, duplicates and negative readings.
 
-3. **Distribution Patterns:** The **Frequency Histogram** shows a distinct right-skewed distribution for Milan. While Paris maintains a more stable and "lean" distribution toward lower PM2.5 values, Milan has a significant "long tail," representing frequent exposure to high-intensity pollution events.
+| City | Sensor days | Median (µg/m³) | Middle 50% (µg/m³) |
+| --- | ---: | ---: | ---: |
+| Milan | 791 | 13.40 | 8.30–29.40 |
+| Paris | 1,898 | 9.08 | 6.31–13.50 |
 
-## 🛠️ Tech Stack & Methodology
-- **Language:** Python
-- **Data Manipulation:** Pandas (Time-series resampling, cleaning)
-- **Data Visualization:** Matplotlib & Seaborn (for advanced statistical plotting)
+The table counts each available sensor reading once. For the plots, I averaged the available readings for each city and date. Differences in station coverage can influence both comparisons. This descriptive analysis cannot establish a cause for the gap.
 
-## 📈 Analysis Visuals
-Below are the results generated from the Jupyter Notebook:
+[Box plot](Statistical%20Distribution%20%28Box%20Plot%29.png) · [Histogram](Frequency%20Histogram.png)
 
-### 1. Time Series Analysis
-![Time Series](Time%20Series%20Analysis.png)
+## Run locally
 
-### 2. Statistical Distribution (Box Plot)
-![Box Plot](Statistical%20Distribution%20(Box%20Plot).png)
+Use Python 3.12 and a personal [OpenAQ API key](https://docs.openaq.org/using-the-api/api-key).
 
-### 3. Frequency Histogram
-![Histogram](Frequency%20Histogram.png)
+```bash
+python -m pip install -r requirements.txt
+python -m jupyter lab milan_paris_air_quality_analysis.ipynb
+```
 
-## 👨‍💻 Author
-**Seyed Alireza Hosseini** M.Sc. Student in Stochastics and Data Science | University of Turin  
-[Connect with me on LinkedIn](https://www.linkedin.com/in/s-ali-reza-h/)
+Run the cells in order. The notebook reads `OPENAQ_API_KEY` or prompts for it with hidden input. It writes intermediate CSVs and three plots to the working directory. Credentials and generated files should stay local.
+
+The figures and table above describe the original run. The current notebook uses local calendar dates and applies the year filter before computing summaries. A new run can differ because of these changes, revised measurements or a different station list. The name search uses the first 1,000 candidate locations per country.
